@@ -9,7 +9,7 @@ app [Model, Msg, init, update, render, subscriptions] {
     pf: platform "https://github.com/niclas-ahden/joy/releases/download/0.35.0/FtRCTy7CSPSdS2vLzGJPwYfcGurQfoaADXPNT8aJBBCr.tar.zst",
     # Must be the same joy-html release the Joy platform uses, see "Requirements" below
     html: "https://github.com/niclas-ahden/joy-html/releases/download/0.18.0/6XAQypURmG12GNMHHZmjcXVGtctYy52mmPZoaUMWejRK.tar.zst",
-    carousel: "https://github.com/niclas-ahden/joy-carousel/releases/download/0.8.0/9FR5dheLRdURWWECifu1urp2Bu5Jehd6FyGAEyiBWjwy.tar.zst",
+    carousel: "https://github.com/niclas-ahden/joy-carousel/releases/download/0.8.1/AAseGK63UaRATaVNvW1nXdXRjmGnnb8L2mbvYbH6qQT5.tar.zst",
 }
 
 import html.Html exposing [div, text]
