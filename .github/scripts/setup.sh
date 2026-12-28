@@ -3,7 +3,7 @@
 # which the browser specs drive. Run by suite.yml's `setup`, once Roc is
 # installed.
 #
-# On Linux and macOS both come from Nix, out of the nixpkgs the flake locks,
+# On Linux both come from Nix, out of the nixpkgs the flake locks,
 # so a runner has the very Playwright and Chromium of the dev shell. The
 # Chromium brings its own libraries, so nothing goes through apt, whose
 # mirrors have hung these legs for an hour at a time. The Roc compiler is
@@ -20,7 +20,7 @@ if [ "$RUNNER_OS" = Windows ]; then
   # Playwright's private driver protocol, which upstream may change in any
   # release, so a runner and a developer machine disagreeing about the
   # version means they are testing two different protocols.
-  npm install -g "playwright@1.64.1"
+  npm install -g "playwright@1.65.2"
   playwright install chromium
   playwright --version
   exit 0
