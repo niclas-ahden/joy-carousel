@@ -616,8 +616,8 @@ abc = Carousel.new({ id: "abc", slides: letters, label: Labelled("Letters") })
 render : Carousel(Str) -> Str
 render = |carousel| Html.render(carousel.view(|letter, index| Html.text("${letter}${index.to_str()}"), |event| event))
 
-press : F64 -> Carousel.Event
-press = |x| { action: PointerDown({ x, button: 0 }) }
+press_at : F64 -> Carousel.Event
+press_at = |x| { action: PointerDown({ x, button: 0 }) }
 
 move_to : F64 -> Carousel.Event
 move_to = |x| { action: PointerMove(x) }
@@ -626,7 +626,7 @@ release : Carousel.Event
 release = { action: PointerUp }
 
 drag_by : Carousel(Str), F64 -> Carousel(Str)
-drag_by = |carousel, dx| carousel.update(press(200.0)).update(move_to(200.0 + dx))
+drag_by = |carousel, dx| carousel.update(press_at(200.0)).update(move_to(200.0 + dx))
 
 is_resting : Carousel(Str) -> Bool
 is_resting = |carousel|
@@ -776,20 +776,20 @@ expect {
 
 expect {
     # A press is not a drag until it moves, so the track keeps animating.
-    pressed = abc.update(Carousel.next).update(press(200.0)).update(move_to(204.0))
+    pressed = abc.update(Carousel.next).update(press_at(200.0)).update(move_to(204.0))
     render(pressed).contains("translate3d(-100%, 0, 0); transition: transform 300ms ease-out")
 }
 
 expect {
     # A press that does not move is a click, which changes nothing.
-    clicked = abc.update(press(200.0)).update(release)
+    clicked = abc.update(press_at(200.0)).update(release)
     clicked.active_index() == 0 and is_resting(clicked)
 }
 
 expect {
     # Once a press moves, the slides stop taking pointer events until the
     # drag ends, and only then.
-    !render(abc.update(press(200.0))).contains("pointer-events")
+    !render(abc.update(press_at(200.0))).contains("pointer-events")
     and render(drag_by(abc, -6.0)).contains("style=\"width: 100%; pointer-events: none\"")
     and !render(drag_by(abc, -80.0).update(release)).contains("pointer-events")
 }
